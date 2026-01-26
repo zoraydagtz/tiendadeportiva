@@ -1,0 +1,652 @@
+/* =========================================================
+   OCEANIFY — SECCIONES (DESPUÉS DEL HERO)
+   Enfoque: Fondo “agua” por sección SIN Spline
+   (overlay con gradients usando pseudo-elemento)
+   ========================================================= */
+
+/* ====== VARIABLES ====== */
+:root {
+  --container: 1120px;
+  --section-pad: clamp(52px, 6vw, 90px);
+  --radius: 20px;
+
+  /* “agua” */
+  --water-tint: rgba(20, 110, 160, 0.16);
+  --water-glow: rgba(159, 227, 255, 0.12);
+
+  /* “burbuja” (para cards, no confundir con bubble-field del HERO) */
+  --bubble-bg: rgba(255, 255, 255, 0.06);
+  --bubble-border: rgba(159, 227, 255, 0.16);
+  --bubble-border-hover: rgba(234, 243, 255, 0.38);
+  --bubble-glow: rgba(234, 243, 255, 0.16);
+}
+
+/* ====== CONTENEDOR ====== */
+.container {
+  width: min(var(--container), 100% - 40px);
+  margin: 0 auto;
+}
+
+/* ====== SECCIÓN BASE ====== */
+.section {
+  padding: var(--section-pad) 0;
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.section-head p {
+  margin: 0;
+  color: rgba(234, 243, 255, 0.75);
+  max-width: 60ch;
+}
+
+/* =========================================================
+   “AGUA” POR SECCIÓN (SIN SPLINE)
+   HTML esperado ahora:
+   <section class="section section-water ...">
+     <div class="water-content">
+       <div class="container"> ... </div>
+     </div>
+   </section>
+   ========================================================= */
+
+.section-water {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* Mantén este mínimo si te gusta el aire visual */
+  min-height: 520px;
+
+  /* Opcional: una base muy sutil */
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Fondo/overlay “agua” */
+.section-water::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      1200px 800px at 20% 10%,
+      rgba(159, 227, 255, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 80% 30%,
+      rgba(30, 110, 170, 0.08),
+      transparent 65%
+    ),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.14));
+}
+
+/* Contenido arriba */
+.section-water .water-content {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Si aún tenías fondos por sección, ya no son necesarios */
+.categories,
+.offers {
+  background: transparent;
+}
+
+/* =========================================================
+   CATEGORÍAS
+   ========================================================= */
+.grid-cats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cat-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: rgba(234, 243, 255, 0.92);
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.12),
+      transparent 58%
+    ),
+    rgba(255, 255, 255, 0.03);
+
+  border: 1px solid rgba(159, 227, 255, 0.14);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    background 0.2s ease;
+}
+
+.cat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(234, 243, 255, 0.32);
+  box-shadow:
+    0 22px 70px rgba(0, 0, 0, 0.26),
+    0 0 26px rgba(234, 243, 255, 0.1);
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.16),
+      transparent 58%
+    ),
+    rgba(255, 255, 255, 0.04);
+}
+
+.cat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(159, 227, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.cat-title {
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   “BURBUJA” flotante (reutilizable)
+   OJO: este .bubble es para elementos que tú pongas en el HTML.
+   Para el fondo de burbujas del HERO usaremos el CSS/JS que me pasaste.
+   ========================================================= */
+@keyframes bubbleFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bubbleDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bubble {
+  animation: bubbleFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+.bubble.bubble--slow {
+  animation-duration: 8.5s;
+}
+.bubble.bubble--drift {
+  animation-name: bubbleDrift;
+  animation-duration: 9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   PRODUCTOS
+   ========================================================= */
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.product-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.1),
+      transparent 60%
+    ),
+    rgba(255, 255, 255, 0.02);
+
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease,
+    box-shadow 0.28s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 243, 255, 0.34);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.28),
+    0 0 28px rgba(234, 243, 255, 0.12);
+}
+
+.product-image-wrapper {
+  padding: 16px 14px 8px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.product-image {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  display: block;
+
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+
+  transform: translate3d(0, 0, 0);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 0 10px rgba(234, 243, 255, 0.1));
+
+  transition:
+    transform 0.28s ease,
+    filter 0.28s ease;
+}
+
+.product-card:hover .product-image {
+  transform: translate3d(0, -6px, 0) scale(1.05);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.26))
+    drop-shadow(0 0 18px rgba(234, 243, 255, 0.22))
+    drop-shadow(0 0 34px rgba(234, 243, 255, 0.1));
+}
+
+.product-content {
+  padding: 0 14px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.product-description p {
+  margin: 0;
+  color: rgba(234, 243, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.product-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.price-current {
+  font-weight: 720;
+  letter-spacing: 0.01em;
+  font-size: 18px;
+  color: rgba(234, 243, 255, 0.95);
+}
+
+.price-original {
+  font-size: 14px;
+  color: rgba(234, 243, 255, 0.55);
+  text-decoration: line-through;
+}
+
+.product-actions {
+  display: flex;
+}
+
+.btn-add-to-cart {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  border-radius: 999px;
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.18),
+      transparent 55%
+    ),
+    rgba(0, 0, 0, 0.1);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(234, 243, 255, 0.95);
+
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  transition:
+    transform 0.15s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn-add-to-cart:hover {
+  transform: translateY(-1px);
+  border-color: rgba(234, 243, 255, 0.38);
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.22),
+      transparent 55%
+    ),
+    rgba(0, 0, 0, 0.14);
+
+  box-shadow:
+    0 22px 70px rgba(0, 0, 0, 0.26),
+    0 0 22px rgba(234, 243, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.btn-add-to-cart:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn-text {
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.product-footer {
+  padding-top: 2px;
+}
+
+.product-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  padding: 7px 10px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(234, 243, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+/* =========================================================
+   OFERTAS
+   ========================================================= */
+.grid-offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.offer-card {
+  padding: 18px;
+  border-radius: var(--radius);
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.12),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.02);
+
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.offer-kicker {
+  margin: 0;
+  color: rgba(234, 243, 255, 0.7);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.offer-value {
+  margin: 6px 0 0;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.offer-title {
+  margin: 6px 0 0;
+  color: rgba(234, 243, 255, 0.85);
+}
+
+.offer-link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  color: rgba(159, 227, 255, 0.92);
+}
+
+/* =========================================================
+   TRUST
+   ========================================================= */
+.grid-trust {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trust-card {
+  padding: 18px;
+  border-radius: var(--radius);
+
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.1),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.02);
+
+  border: 1px solid rgba(159, 227, 255, 0.1);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+}
+
+.trust-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.trust-card p {
+  margin: 8px 0 0;
+  color: rgba(234, 243, 255, 0.75);
+}
+
+/* ====== BURBUJAS: CAPA DE FONDO (SECCIONES) ====== */
+.section-water {
+  position: relative;
+}
+
+.section-water .bubble-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* debajo de .water-content (z-index:1) */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Burbuja individual */
+.section-water .bg-bubble {
+  position: absolute;
+  left: var(--x);
+  bottom: -12vh;
+
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+
+  background:
+    radial-gradient(
+      circle at 30% 28%,
+      rgba(255, 255, 255, 0.35),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 55% 60%,
+      rgba(159, 227, 255, 0.14),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.03);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 0 18px rgba(234, 243, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  opacity: var(--alpha);
+  transform: translate3d(0, 0, 0);
+
+  animation:
+    bubbleRise var(--dur) linear infinite,
+    bubbleDrift var(--driftDur) ease-in-out infinite;
+}
+
+.section-water .bg-bubble.is-small {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 12px rgba(234, 243, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.section-water .bg-bubble::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.25),
+    transparent 45%
+  );
+  opacity: 0.6;
+}
+
+@keyframes bubbleRise {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -125vh, 0) scale(1.08);
+  }
+}
+
+@keyframes bubbleDrift {
+  0% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: var(--drift);
+  }
+  100% {
+    margin-left: 0px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1000px) {
+  .grid-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .grid-cats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-offers {
+    grid-template-columns: 1fr;
+  }
+  .grid-trust {
+    grid-template-columns: 1fr;
+  }
+  .product-image {
+    max-width: 170px;
+  }
+
+  /* en móvil, menos alto mínimo para que no se sienta enorme */
+  .section-water {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: min(var(--container), 100% - 28px);
+  }
+  .grid-products {
+    grid-template-columns: 1fr;
+  }
+
+  .section-water {
+    min-height: 380px;
+  }
+}

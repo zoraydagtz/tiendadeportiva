@@ -1,8 +1,666 @@
+<link rel="stylesheet" href="styles.css " />
 <main id="product-placeholder">
+  <!-- 1) CATEGORÍAS -->
+  <section
+    class="section section-water categories"
+    id="categories"
+    aria-label="Categorías principales"
+  >
+    <div class="water-content">
+      <div class="container">
+        <header class="section-head">
+          <h2>Categorías principales</h2>
+          <p>Encuentra tu equipo ideal para cada inmersión.</p>
+        </header>
 
+        <div class="grid-cats">
+          <a class="cat-card" href="#products" data-cat="reguladores">
+            <span class="cat-icon">🫧</span>
+            <span class="cat-title">Reguladores</span>
+          </a>
 
+          <a class="cat-card" href="#products" data-cat="mascaras">
+            <span class="cat-icon">🤿</span>
+            <span class="cat-title">Máscaras y snorkel</span>
+          </a>
 
+          <a class="cat-card" href="#products" data-cat="aletas">
+            <span class="cat-icon">🪸</span>
+            <span class="cat-title">Aletas</span>
+          </a>
 
+          <a class="cat-card" href="#products" data-cat="trajes">
+            <span class="cat-icon">🧥</span>
+            <span class="cat-title">Trajes (wetsuits)</span>
+          </a>
 
-    
+          <a class="cat-card" href="#products" data-cat="bcd">
+            <span class="cat-icon">🧰</span>
+            <span class="cat-title">BCD / Chalecos</span>
+          </a>
+
+          <a class="cat-card" href="#products" data-cat="computadoras">
+            <span class="cat-icon">⌚</span>
+            <span class="cat-title">Computadoras / Accesorios</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) PRODUCTOS DESTACADOS -->
+  <section
+    class="section section-water products"
+    id="products"
+    aria-label="Productos destacados"
+  >
+    <div class="water-content">
+      <div class="container">
+        <header class="section-head">
+          <h2>Best sellers</h2>
+          <p>Lo más buscado por buzos y buceadoras esta temporada.</p>
+        </header>
+
+        <div class="grid-products">
+          <!-- 1) Aletas -->
+          <article
+            class="product-card"
+            data-id="1"
+            data-category="aletas"
+            data-precio="99.99"
+            data-imagen="assets/aletas.jpg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/aletas.jpg"
+                alt="Aletas de buceo Cressi con diseño hidrodinámico para impulso potente y control estable"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Aletas de alto rendimiento para buceo. Impulso potente,
+                  confort y control estable.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 99 dólares con 99 centavos"
+                >
+                  $99.99
+                </div>
+                <div class="price-original" aria-hidden="true">$119.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Aletas Cressi al carrito"
+                  data-action="add-to-cart"
+                  data-id="1"
+                  data-nombre="Aletas Cressi"
+                  data-precio="99.99"
+                  data-imagen="assets/aletas.jpg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.6 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2) Máscara + snorkel -->
+          <article
+            class="product-card"
+            data-id="2"
+            data-category="mascaras"
+            data-precio="49.99"
+            data-imagen="assets/visor.jpg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/visor.jpg"
+                alt="Máscara y snorkel Cressi con sello cómodo y visión amplia, ideal para buceo y snorkel"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Kit máscara + snorkel: visión amplia, sello cómodo y ajuste
+                  seguro para largas sesiones.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 49 dólares con 99 centavos"
+                >
+                  $49.99
+                </div>
+                <div class="price-original" aria-hidden="true">$59.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Kit Máscara y Snorkel Cressi al carrito"
+                  data-action="add-to-cart"
+                  data-id="2"
+                  data-nombre="Kit Máscara y Snorkel Cressi"
+                  data-precio="49.99"
+                  data-imagen="assets/visor.jpg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.8 estrellas de 5"
+                    >★★★★★</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3) Regulador -->
+          <article
+            class="product-card"
+            data-id="3"
+            data-category="reguladores"
+            data-precio="349.99"
+            data-imagen="assets/AC2.jpg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/AC2.jpg"
+                alt="Regulador Cressi con mangueras reforzadas y respiración suave, ideal para buceo recreativo y avanzado"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Regulador confiable y suave en la respiración. Ideal para
+                  inmersiones recreativas y avanzadas.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 349 dólares con 99 centavos"
+                >
+                  $349.99
+                </div>
+                <div class="price-original" aria-hidden="true">$399.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Regulador Cressi AC2 al carrito"
+                  data-action="add-to-cart"
+                  data-id="3"
+                  data-nombre="Regulador Cressi AC2"
+                  data-precio="349.99"
+                  data-imagen="assets/AC2.jpg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.7 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4) BCD / Chaleco -->
+          <article
+            class="product-card"
+            data-id="4"
+            data-category="bcd"
+            data-precio="279.99"
+            data-imagen="assets/aqua.jpg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/aqua.jpg"
+                alt="Chaleco BCD de buceo con soporte ergonómico y bolsillos, ideal para control de flotabilidad"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  BCD ergonómico con ajuste cómodo y control de flotabilidad
+                  estable. Listo para tus inmersiones.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 279 dólares con 99 centavos"
+                >
+                  $279.99
+                </div>
+                <div class="price-original" aria-hidden="true">$329.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar BCD Aqua al carrito"
+                  data-action="add-to-cart"
+                  data-id="4"
+                  data-nombre="BCD Aqua"
+                  data-precio="279.99"
+                  data-imagen="assets/aqua.jpg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.5 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5) Consola -->
+          <article
+            class="product-card"
+            data-id="5"
+            data-category="accesorios"
+            data-precio="89.99"
+            data-imagen="assets/consolaglobal.jpg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/consolaglobal.jpg"
+                alt="Consola de buceo con brújula y manómetro para lectura clara bajo el agua"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Consola con brújula + manómetro: lectura clara, resistente y
+                  lista para inmersión.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 89 dólares con 99 centavos"
+                >
+                  $89.99
+                </div>
+                <div class="price-original" aria-hidden="true">$109.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Consola Global al carrito"
+                  data-action="add-to-cart"
+                  data-id="5"
+                  data-nombre="Consola Global"
+                  data-precio="89.99"
+                  data-imagen="assets/consolaglobal.jpg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.6 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6) Guantes -->
+          <article
+            class="product-card"
+            data-id="6"
+            data-category="accesorios"
+            data-precio="24.99"
+            data-imagen="assets/guantes.jpeg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/guantes.jpeg"
+                alt="Guantes de buceo Cressi con agarre y protección térmica para aguas templadas"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Guantes cómodos con buen agarre. Protegen del frío y del roce
+                  en tus inmersiones.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 24 dólares con 99 centavos"
+                >
+                  $24.99
+                </div>
+                <div class="price-original" aria-hidden="true">$29.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Guantes Cressi al carrito"
+                  data-action="add-to-cart"
+                  data-id="6"
+                  data-nombre="Guantes Cressi"
+                  data-precio="24.99"
+                  data-imagen="assets/guantes.jpeg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.4 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7) Linterna -->
+          <article
+            class="product-card"
+            data-id="7"
+            data-category="accesorios"
+            data-precio="39.99"
+            data-imagen="assets/lampara.jpeg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/lampara.jpeg"
+                alt="Linterna de buceo compacta con haz potente para inmersiones nocturnas y cuevas"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Linterna compacta y potente. Ideal para inmersiones nocturnas
+                  y baja visibilidad.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 39 dólares con 99 centavos"
+                >
+                  $39.99
+                </div>
+                <div class="price-original" aria-hidden="true">$49.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Linterna AquaBeam al carrito"
+                  data-action="add-to-cart"
+                  data-id="7"
+                  data-nombre="Linterna AquaBeam"
+                  data-precio="39.99"
+                  data-imagen="assets/lampara.jpeg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.6 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8) Computadora -->
+          <article
+            class="product-card"
+            data-id="8"
+            data-category="computadoras"
+            data-precio="129.99"
+            data-imagen="assets/computadora.jpeg"
+          >
+            <div class="product-image-wrapper">
+              <img
+                src="assets/computadora.jpeg"
+                alt="Computadora de buceo Cressi con pantalla grande y lectura clara bajo el agua"
+                class="product-image"
+                loading="lazy"
+                width="150"
+                height="150"
+              />
+            </div>
+
+            <div class="product-content">
+              <div class="product-description">
+                <p>
+                  Computadora de buceo con pantalla clara. Controla tiempos,
+                  profundidad y seguridad de inmersión.
+                </p>
+              </div>
+
+              <div class="product-pricing">
+                <div
+                  class="price-current"
+                  aria-label="Precio actual: 129 dólares con 99 centavos"
+                >
+                  $129.99
+                </div>
+                <div class="price-original" aria-hidden="true">$149.99</div>
+              </div>
+
+              <div class="product-actions">
+                <button
+                  class="btn-add-to-cart"
+                  aria-label="Agregar Computadora Cressi Neon al carrito"
+                  data-action="add-to-cart"
+                  data-id="8"
+                  data-nombre="Computadora Cressi Neon"
+                  data-precio="129.99"
+                  data-imagen="assets/computadora.jpeg"
+                >
+                  <span class="btn-icon" aria-hidden="true">🛒</span>
+                  <span class="btn-text">Agregar al Carrito</span>
+                </button>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-meta">
+                  <span class="meta-item" aria-label="Envío gratis"
+                    >🚚 Gratis</span
+                  >
+                  <span class="meta-item" aria-label="4.7 estrellas de 5"
+                    >★★★★☆</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) OFERTAS -->
+  <section
+    class="section section-water offers"
+    id="offers"
+    aria-label="Ofertas"
+  >
+    <div class="water-content">
+      <div class="container">
+        <header class="section-head">
+          <h2>Ofertas</h2>
+          <p>Descuentos seleccionados para tu próxima inmersión.</p>
+        </header>
+
+        <div class="grid-offers">
+          <article class="offer-card">
+            <p class="offer-kicker">Hasta</p>
+            <p class="offer-value">-25%</p>
+            <p class="offer-title">En máscaras y snorkel</p>
+            <a class="offer-link" href="#products">Ver productos →</a>
+          </article>
+
+          <article class="offer-card">
+            <p class="offer-kicker">Hasta</p>
+            <p class="offer-value">-15%</p>
+            <p class="offer-title">En trajes wetsuit</p>
+            <a class="offer-link" href="#products">Ver productos →</a>
+          </article>
+
+          <article class="offer-card">
+            <p class="offer-kicker">Hasta</p>
+            <p class="offer-value">-10%</p>
+            <p class="offer-title">En computadoras</p>
+            <a class="offer-link" href="#products">Ver productos →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) POR QUÉ OCEANIFY -->
+  <section
+    class="section section-water trust"
+    id="why"
+    aria-label="Por qué Oceanify"
+  >
+    <div class="water-content">
+      <div class="container">
+        <header class="section-head">
+          <h2>Por qué Oceanify</h2>
+          <p>Compra con confianza y bucea con tranquilidad.</p>
+        </header>
+
+        <div class="grid-trust">
+          <article class="trust-card">
+            <h3>Envíos rápidos</h3>
+            <p>Recibe tu equipo a tiempo para tu próxima salida.</p>
+          </article>
+
+          <article class="trust-card">
+            <h3>Pagos seguros</h3>
+            <p>Protección en cada transacción.</p>
+          </article>
+
+          <article class="trust-card">
+            <h3>Garantía / devoluciones</h3>
+            <p>Políticas claras y sin complicaciones.</p>
+          </article>
+
+          <article class="trust-card">
+            <h3>Atención especializada</h3>
+            <p>Te asesoramos con experiencia real de buceo.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script defer src="./scripts/animacionesProducts.js"></script>
 </main>

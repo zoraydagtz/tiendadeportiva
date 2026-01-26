@@ -1,32 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oceanify</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buceo Shop</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css " />
+    <!-- SCRIPT PARA ANIMACIÓN EN HERO  -->
+    <script
+      type="module"
+      src="https://unpkg.com/@splinetool/viewer@1.12.39/build/spline-viewer.js"
+    ></script>
+  </head>
 
-</head>
-
-<body>
+  <body>
     <div id="nav-placeholder"></div>
+    <!-- AQUÍ INICIA LA SECCIÓN DEL HERO  -->
+    <div id="product-placeholder">
+      <section class="hero" id="top">
+        <div class="hero-3d" aria-hidden="true">
+          <spline-viewer
+            url="https://prod.spline.design/mgz86X6sLMZ8kDuQ/scene.splinecode"
+          ></spline-viewer>
+        </div>
 
+        <div class="hero-overlay">
+          <div class="hero-ui">
+            <div class="left">
+              <div class="hero-actions">
+                <button class="btn primary" id="ctaProducts">
+                  Explorar productos
+                </button>
+                <button class="btn" id="ctaOffers">Ver ofertas</button>
+              </div>
+            </div>
 
-    <div id="product-placeholder"></div>
-
-
-
-
-
-
+            <div class="right">
+              <div
+                class="spline-cover"
+                id="scrollHint"
+                aria-label="Scroll hacia abajo"
+              >
+                SCROLL <span class="arrow">↓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- AQUÍ TERMINA LA SECCIÓN DEL HERO  -->
     <div id="footer-placeholder"></div>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
-
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <!-- SCRIPTS PARA ANIMAR BOTONES  -->
+    <script src="https://unpkg.com/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="./scripts/animarbotones.js"></script>
+    <!-- FIN DE SCRIPTS PARA ANIMAR BOTONES  -->
+  </body>
 </html>

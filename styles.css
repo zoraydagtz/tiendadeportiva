@@ -1,0 +1,86 @@
+/* =========================
+   SECCIÓN CONTACTO
+========================= */
+
+.contact {
+    padding: 80px 20px;
+    background: linear-gradient(
+        rgba(0, 40, 80, 0.85),
+        rgba(0, 20, 50, 0.95)
+    ),
+    url("img/ocean-bg.jpg") center / cover no-repeat;
+    color: #fff;
+}
+
+.contact__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+/* Info */
+.contact__title {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.contact__text {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.contact__details {
+    margin-top: 25px;
+    list-style: none;
+    padding: 0;
+}
+
+.contact__details li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+/* Formulario */
+.contact__form {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact__input,
+.contact__textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.contact__textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+.contact__button {
+    background: linear-gradient(135deg, #1cb5e0, #0077b6);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(28, 181, 224, 0.4);
+}

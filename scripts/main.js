@@ -6,6 +6,16 @@ function incluirComponente(id, archivo) {
         })
         .then(data => {
             document.getElementById(id).innerHTML = data;
+
+            // --- ESTE ES EL PASO CLAVE ---
+            // Si el archivo cargado es el nav, inicializamos Bootstrap manualmente
+            if (archivo.includes("nav.html")) {
+                const navBar = document.getElementById('navbarNav');
+                if (navBar && typeof bootstrap !== 'undefined') {
+                    // Inicializamos el componente Collapse
+                    new bootstrap.Collapse(navBar, { toggle: false });
+                }
+            }
         })
         .catch(error => console.error(error));
 }

@@ -1,14 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<div id="nav-placeholder"></div>
 
-<body>
+<section class="hero-section py-5 mb-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">Carrito de Compras</h1>
+                <p class="lead mb-4">Revisa y gestiona los productos para tu próxima aventura submarina.</p>
+                <a href="productos.html" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Seguir Comprando
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 
-</body>
+<main class="container mb-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark-blue">Tu Carrito de Compras</h2>
+            <p class="text-muted">Tienes <span id="cart-count-text" class="fw-bold text-primary">0 productos</span> en
+                tu carrito</p>
+        </div>
+    </div>
 
-</html>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4 d-none" id="empty-cart">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-shopping-cart fa-4x text-light-gray mb-4"></i>
+                    <h3 class="text-dark-blue mb-3">Tu carrito está vacío</h3>
+                    <a href="productos.html" class="btn btn-primary btn-lg">Explorar Productos</a>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="cart-items-container">
+                <div class="card-body p-0" id="products-placeholder">
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mb-5">
+                <a href="productos.html" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Continuar Comprando
+                </a>
+                <button class="btn btn-primary" onclick="renderizarCarrito()">
+                    <i class="fas fa-sync-alt me-2"></i>Actualizar Carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light py-3">
+                    <h5 class="fw-bold mb-0">Resumen del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-bold" id="subtotal">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Envío</span>
+                        <span class="fw-bold" id="shipping">$15.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Impuestos (8%)</span>
+                        <span class="fw-bold" id="tax">$0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">Total</span>
+                        <span class="fw-bold fs-5 text-primary" id="total-compra">$0.00</span>
+                    </div>
+                    <button class="btn btn-success w-100 py-3 fw-bold" onclick="checkout()">
+                        <i class="fas fa-lock me-2"></i>Proceder al Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="scripts/main.js"></script>

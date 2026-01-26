@@ -1,4 +1,4 @@
-# 🏆 [Nombre de la Tienda] - Landing Page
+# 🏆 Oceanify🐠🤿 - Landing Page
 
 > Landing page interactiva para tienda deportiva desarrollada durante el Hackathon de Generation México.
 

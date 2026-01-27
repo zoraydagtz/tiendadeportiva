@@ -1,652 +1,783 @@
 /* =========================================================
-   OCEANIFY — SECCIONES (DESPUÉS DEL HERO)
-   Enfoque: Fondo “agua” por sección SIN Spline
-   (overlay con gradients usando pseudo-elemento)
+   PRODUCTOS / SECCIONES 
    ========================================================= */
-
-/* ====== VARIABLES ====== */
-:root {
-  --container: 1120px;
-  --section-pad: clamp(52px, 6vw, 90px);
-  --radius: 20px;
-
-  /* “agua” */
-  --water-tint: rgba(20, 110, 160, 0.16);
-  --water-glow: rgba(159, 227, 255, 0.12);
-
-  /* “burbuja” (para cards, no confundir con bubble-field del HERO) */
-  --bubble-bg: rgba(255, 255, 255, 0.06);
-  --bubble-border: rgba(159, 227, 255, 0.16);
-  --bubble-border-hover: rgba(234, 243, 255, 0.38);
-  --bubble-glow: rgba(234, 243, 255, 0.16);
+.section-water {
+  position: relative;
+  background: transparent; /* ✅ no pinta fondo diferente */
+  padding: 70px 20px;
 }
 
-/* ====== CONTENEDOR ====== */
-.container {
-  width: min(var(--container), 100% - 40px);
+.water-content {
+  max-width: var(--container);
   margin: 0 auto;
 }
 
-/* ====== SECCIÓN BASE ====== */
-.section {
-  padding: var(--section-pad) 0;
+/* =========================================================
+   TITULOS DE SECCIÓN 
+   ========================================================= */
+.section-title {
+  margin: 0 0 10px 0;
+  font-size: 2.2rem;
+  color: rgba(234, 243, 255, 0.95);
 }
 
-.section-head {
+.section-subtitle {
+  margin: 0 0 28px 0;
+  color: rgba(234, 243, 255, 0.7);
+  line-height: 1.5;
+}
+
+/* =========================================================
+   SHOP LAYOUT: Sidebar (categorías) + (productos)
+   ========================================================= */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Sidebar */
+.shop-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 18px);
+  align-self: start;
+
+  padding: 14px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(159, 227, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Head del sidebar: menos protagonismo */
+.shop-sidebar .shop-head h2 {
+  font-size: 1.05rem;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.shop-sidebar .shop-head p {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Categorías en modo lista (menos protagonismo que chips) */
+.shop-sidebar .grid-cats {
   display: grid;
   gap: 10px;
-  margin-bottom: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
 }
 
-.section-head h2 {
-  margin: 0;
-  font-size: clamp(24px, 3.2vw, 40px);
-  letter-spacing: -0.02em;
+/* item: compacto tipo “filtro” */
+.shop-sidebar .cat-card {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  border-radius: 14px;
+
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(159, 227, 255, 0.1);
 }
 
-.section-head p {
-  margin: 0;
-  color: rgba(234, 243, 255, 0.75);
-  max-width: 60ch;
+.shop-sidebar .cat-card:hover {
+  transform: none; /* sidebar no debe “brincar” */
+  border-color: rgba(234, 243, 255, 0.22);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.shop-sidebar .cat-title {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.shop-sidebar .cat-icon {
+  font-size: 1rem;
+}
+
+/* Main productos ocupa el protagonismo */
+.shop-main {
+  min-width: 0;
+}
+/* =========================================================
+   CATEGORÍAS — AJUSTE FINAL 
+   ========================================================= */
+
+/* Sidebar un poco más compacto */
+.shop-sidebar {
+  padding: 12px;
+}
+
+/* Grid de categorías más apretado */
+.shop-sidebar .grid-cats {
+  gap: 8px;
+}
+
+/* Card categoría: más pequeña y neutral */
+.shop-sidebar .cat-card {
+  padding: 8px 10px;
+  border-radius: 12px;
+
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(159, 227, 255, 0.08);
+
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Hover MUY sutil */
+.shop-sidebar .cat-card:hover {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(234, 243, 255, 0.18);
+}
+
+/* Icono más discreto */
+.shop-sidebar .cat-icon {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* TEXTO de categoría: más pequeño y sobrio */
+.shop-sidebar .cat-title {
+  font-size: 0.82rem; /* 👈 clave: baja protagonismo */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(234, 243, 255, 0.85);
+}
+
+/* Quita cualquier estilo de link residual */
+.shop-sidebar a,
+.shop-sidebar a:visited,
+.shop-sidebar a:hover,
+.shop-sidebar a:active {
+  text-decoration: none;
+  color: inherit;
 }
 
 /* =========================================================
-   “AGUA” POR SECCIÓN (SIN SPLINE)
-   HTML esperado ahora:
-   <section class="section section-water ...">
-     <div class="water-content">
-       <div class="container"> ... </div>
-     </div>
-   </section>
+   RESPONSIVE: Sidebar -> Barra horizontal arriba
+   ========================================================= */
+@media (max-width: 991px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-sidebar {
+    position: relative;
+    top: auto;
+    padding: 10px;
+  }
+
+  /* en móvil/tablet: categorías como “chips” horizontales */
+  .shop-sidebar .grid-cats {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+  }
+}
+/* =========================================================
+   BUBBLE SKIN (reutilizable): sidebar + cards + productos
    ========================================================= */
 
-.section-water {
+/* Aplica el look de burbuja */
+.bubble-skin {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-
-  /* Mantén este mínimo si te gusta el aire visual */
-  min-height: 520px;
-
-  /* Opcional: una base muy sutil */
-  background: rgba(0, 0, 0, 0.02);
+  transform: translateZ(0); /* evita glitches con blur */
 }
 
-/* Fondo/overlay “agua” */
-.section-water::before {
+/* Reflejo tipo burbuja */
+.bubble-skin::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  inset: -50%;
+  background: radial-gradient(
+    circle at 28% 24%,
+    rgba(255, 255, 255, 0.22),
+    transparent 55%
+  );
+  transform: rotate(12deg);
+  opacity: 0.55;
   pointer-events: none;
-
-  background:
-    radial-gradient(
-      1200px 800px at 20% 10%,
-      rgba(159, 227, 255, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 600px at 80% 30%,
-      rgba(30, 110, 170, 0.08),
-      transparent 65%
-    ),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.14));
 }
 
-/* Contenido arriba */
-.section-water .water-content {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-}
-
-/* Si aún tenías fondos por sección, ya no son necesarios */
-.categories,
-.offers {
-  background: transparent;
-}
-
-/* =========================================================
-   CATEGORÍAS
-   ========================================================= */
-.grid-cats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.cat-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 18px;
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: rgba(234, 243, 255, 0.92);
-
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.12),
-      transparent 58%
-    ),
-    rgba(255, 255, 255, 0.03);
-
-  border: 1px solid rgba(159, 227, 255, 0.14);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
-
-  transition:
-    transform 0.18s ease,
-    border-color 0.2s ease,
-    box-shadow 0.25s ease,
-    background 0.2s ease;
-}
-
-.cat-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(234, 243, 255, 0.32);
+/* Burbujitas internas sutiles */
+.bubble-skin::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 16%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 22px 70px rgba(0, 0, 0, 0.26),
-    0 0 26px rgba(234, 243, 255, 0.1);
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.16),
-      transparent 58%
-    ),
-    rgba(255, 255, 255, 0.04);
+    -16px 12px 0 rgba(255, 255, 255, 0.14),
+    -34px 28px 0 rgba(255, 255, 255, 0.09);
+  opacity: 0.65;
+  pointer-events: none;
 }
 
-.cat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(159, 227, 255, 0.14);
-  backdrop-filter: blur(12px);
-}
-
-.cat-title {
-  font-weight: 650;
-  letter-spacing: 0.01em;
+/* Elevar un poco al hover (muy sutil) */
+.bubble-skin:hover {
+  border-color: rgba(234, 243, 255, 0.22);
 }
 
 /* =========================================================
-   “BURBUJA” flotante (reutilizable)
-   OJO: este .bubble es para elementos que tú pongas en el HTML.
-   Para el fondo de burbujas del HERO usaremos el CSS/JS que me pasaste.
+   APLICACIÓN: Categorías
    ========================================================= */
-@keyframes bubbleFloat {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+
+/* “Card” general del sidebar (contenedor) como burbuja */
+.shop-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 18px);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
 }
 
-@keyframes bubbleDrift {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(8px, -6px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.bubble {
-  animation: bubbleFloat 6.5s ease-in-out infinite;
-  will-change: transform;
-}
-.bubble.bubble--slow {
-  animation-duration: 8.5s;
-}
-.bubble.bubble--drift {
-  animation-name: bubbleDrift;
-  animation-duration: 9s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bubble {
-    animation: none !important;
-  }
+/* Cada chip/list-item de categoría con look burbuja */
+.shop-sidebar .cat-card {
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(159, 227, 255, 0.1);
 }
 
 /* =========================================================
-   PRODUCTOS
+   APLICACIÓN: Productos
    ========================================================= */
-.grid-products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
 .product-card {
-  border-radius: var(--radius);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Respeta accesibilidad: si user reduce motion, no animar */
+@media (prefers-reduced-motion: reduce) {
+  .bubble-skin {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* =========================================================
+   PRODUCT GRID (escalable y consistente)
+   ========================================================= */
+.products-grid,
+.grid-products {
+  max-width: var(--container);
+  margin: 0 auto;
+
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
+}
+
+/* =========================================================
+   PRODUCT CARD (glass premium)
+   ========================================================= */
+.product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  border-radius: 18px;
   overflow: hidden;
 
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      rgba(255, 255, 255, 0.1),
-      transparent 60%
-    ),
-    rgba(255, 255, 255, 0.02);
-
-  border: 1px solid rgba(159, 227, 255, 0.12);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
 
   transition:
     transform 0.18s ease,
-    border-color 0.2s ease,
-    box-shadow 0.28s ease;
+    border-color 0.2s ease;
 }
 
 .product-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(234, 243, 255, 0.34);
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.28),
-    0 0 28px rgba(234, 243, 255, 0.12);
+  border-color: rgba(159, 227, 255, 0.26);
 }
 
+/* =========================================================
+   IMAGE (centrada, tamaño uniforme)
+   ========================================================= */
 .product-image-wrapper {
-  padding: 16px 14px 8px;
+  height: 190px;
+  padding: 18px 16px 10px;
+
   display: grid;
   place-items: center;
-  background: transparent;
 }
 
 .product-image {
   width: 100%;
-  max-width: 190px;
+  max-width: 165px;
+  max-height: 165px;
   height: auto;
+  object-fit: contain;
   display: block;
 
-  border-radius: 0;
-  background: transparent;
-  border: 0;
-
-  transform: translate3d(0, 0, 0);
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22))
-    drop-shadow(0 0 10px rgba(234, 243, 255, 0.1));
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 4px 6px rgba(159, 227, 255, 0.12));
 
   transition:
-    transform 0.28s ease,
-    filter 0.28s ease;
+    transform 0.25s ease,
+    filter 0.25s ease;
 }
 
 .product-card:hover .product-image {
-  transform: translate3d(0, -6px, 0) scale(1.05);
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.26))
-    drop-shadow(0 0 18px rgba(234, 243, 255, 0.22))
-    drop-shadow(0 0 34px rgba(234, 243, 255, 0.1));
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 6px 10px rgba(159, 227, 255, 0.18));
 }
 
+/* =========================================================
+   CONTENT (nombre + precio)
+   ========================================================= */
 .product-content {
-  padding: 0 14px 16px;
-  display: grid;
-  gap: 12px;
+  padding: 12px 16px 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.product-description p {
+.product-name {
   margin: 0;
-  color: rgba(234, 243, 255, 0.8);
-  font-size: 14px;
-  line-height: 1.35;
+  font-weight: 750;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: rgba(234, 243, 255, 0.95);
 }
 
-.product-pricing {
+.product-meta-row {
   display: flex;
+  justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
 }
 
-.price-current {
-  font-weight: 720;
-  letter-spacing: 0.01em;
-  font-size: 18px;
-  color: rgba(234, 243, 255, 0.95);
+.product-price {
+  font-weight: 850;
+  font-size: 1.02rem;
+  color: rgba(144, 224, 239, 0.98);
 }
 
-.price-original {
-  font-size: 14px;
-  color: rgba(234, 243, 255, 0.55);
-  text-decoration: line-through;
-}
-
+/* =========================================================
+   ACTIONS (Comprar / Añadir)
+   ========================================================= */
 .product-actions {
-  display: flex;
+  margin-top: 6px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.btn-add-to-cart {
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  padding: 12px 14px;
+.product-actions a,
+.product-actions button {
   border-radius: 999px;
+  padding: 10px 12px;
 
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.18),
-      transparent 55%
-    ),
-    rgba(0, 0, 0, 0.1);
-
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(234, 243, 255, 0.95);
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-align: center;
 
   cursor: pointer;
-  backdrop-filter: blur(12px);
+  user-select: none;
+  text-decoration: none;
 
-  box-shadow:
-    0 18px 46px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  border: 1px solid transparent;
 
   transition:
     transform 0.15s ease,
-    border-color 0.2s ease,
+    box-shadow 0.2s ease,
     background 0.2s ease,
-    box-shadow 0.25s ease;
+    border-color 0.2s ease;
 }
 
-.btn-add-to-cart:hover {
+/* Botón principal */
+.btn-buy {
+  background: linear-gradient(
+    135deg,
+    rgba(28, 181, 224, 0.95),
+    rgba(0, 119, 182, 0.95)
+  );
+  color: rgba(234, 243, 255, 0.98);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn-buy:hover {
   transform: translateY(-1px);
-  border-color: rgba(234, 243, 255, 0.38);
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.22),
-      transparent 55%
-    ),
-    rgba(0, 0, 0, 0.14);
-
-  box-shadow:
-    0 22px 70px rgba(0, 0, 0, 0.26),
-    0 0 22px rgba(234, 243, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 }
 
-.btn-add-to-cart:active {
-  transform: translateY(0) scale(0.98);
+/* Botón secundario */
+.btn-add {
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(234, 243, 255, 0.92);
+  border-color: rgba(159, 227, 255, 0.18);
 }
 
-.btn-icon {
-  font-size: 16px;
+.btn-add:hover {
+  transform: translateY(-1px);
+  border-color: rgba(159, 227, 255, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
-.btn-text {
-  font-weight: 650;
-  letter-spacing: 0.01em;
+/* =========================================================
+   MOBILE TWEAK
+   ========================================================= */
+@media (max-width: 420px) {
+  .product-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
-.product-footer {
-  padding-top: 2px;
+/* =========================================================
+   OFERTAS (mini product cards — premium, leal al estilo)
+   ========================================================= */
+.offers-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
 }
 
-.product-meta {
+.offer-card {
+  position: relative;
+  min-width: 0;
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  border-radius: 18px;
+  overflow: hidden;
+
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease;
 }
 
-.meta-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.offer-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(159, 227, 255, 0.26);
+}
 
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Badge descuento */
+.offer-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
 
   padding: 7px 10px;
   border-radius: 999px;
 
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(234, 243, 255, 0.8);
-  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+
+  color: rgba(234, 243, 255, 0.98);
+  background: linear-gradient(135deg, #ff6b6b, #ee5253);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
-/* =========================================================
-   OFERTAS
-   ========================================================= */
-.grid-offers {
+/* Imagen centrada (misma altura para uniformidad) */
+.offer-image-wrap {
+  height: 170px;
+  padding: 18px 16px 8px;
+
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  place-items: center;
 }
 
-.offer-card {
-  padding: 18px;
-  border-radius: var(--radius);
+.offer-image {
+  width: 100%;
+  max-width: 160px;
+  max-height: 160px;
+  height: auto;
+  object-fit: contain;
+  display: block;
 
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.12),
-      transparent 55%
-    ),
-    rgba(255, 255, 255, 0.02);
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 4px 6px rgba(159, 227, 255, 0.12));
 
-  border: 1px solid rgba(159, 227, 255, 0.12);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
 }
 
-.offer-kicker {
+.offer-card:hover .offer-image {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 6px 10px rgba(159, 227, 255, 0.18));
+}
+
+/* Contenido */
+.offer-content {
+  padding: 12px 16px 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.offer-name {
   margin: 0;
-  color: rgba(234, 243, 255, 0.7);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 12px;
+  font-weight: 750;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: rgba(234, 243, 255, 0.95);
 }
 
-.offer-value {
-  margin: 6px 0 0;
-  font-size: 40px;
-  letter-spacing: -0.02em;
+/* Precio actual + antes */
+.offer-pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.offer-title {
-  margin: 6px 0 0;
-  color: rgba(234, 243, 255, 0.85);
+.offer-price {
+  font-weight: 850;
+  font-size: 1.02rem;
+  color: rgba(144, 224, 239, 0.98);
 }
 
-.offer-link {
-  display: inline-block;
-  margin-top: 12px;
+.offer-was {
+  font-size: 0.88rem;
+  color: rgba(234, 243, 255, 0.55);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(255, 107, 107, 0.55);
+}
+
+/* Acciones */
+.offer-actions {
+  margin-top: 6px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.offer-actions a {
+  border-radius: 999px;
+  padding: 10px 12px;
+
+  font-size: 0.85rem;
+  font-weight: 750;
+  text-align: center;
+
+  cursor: pointer;
+  user-select: none;
   text-decoration: none;
-  color: rgba(159, 227, 255, 0.92);
+
+  border: 1px solid transparent;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Botón principal */
+.btn-offer-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(28, 181, 224, 0.95),
+    rgba(0, 119, 182, 0.95)
+  );
+  color: rgba(234, 243, 255, 0.98);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn-offer-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Botón secundario */
+.btn-offer-secondary {
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(234, 243, 255, 0.92);
+  border-color: rgba(159, 227, 255, 0.18);
+}
+
+.btn-offer-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(159, 227, 255, 0.3);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* Mobile: apilar botones */
+@media (max-width: 420px) {
+  .offer-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* =========================================================
-   TRUST
+   TRUST (Por qué Oceanify — cards compactas premium)
    ========================================================= */
-.grid-trust {
+.trust-grid {
+  max-width: var(--container);
+  margin: 0 auto;
+
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
 }
 
 .trust-card {
-  padding: 18px;
-  border-radius: var(--radius);
+  min-width: 0;
 
-  background:
-    radial-gradient(
-      circle at 30% 25%,
-      rgba(255, 255, 255, 0.1),
-      transparent 55%
-    ),
-    rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(159, 227, 255, 0.12);
+  border-radius: 18px;
 
-  border: 1px solid rgba(159, 227, 255, 0.1);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+  padding: 18px 16px;
+
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease;
 }
 
-.trust-card h3 {
+.trust-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(159, 227, 255, 0.22);
+}
+
+.trust-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(159, 227, 255, 0.14);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: 10px;
+
+  font-size: 1.2rem;
+}
+
+.trust-title {
+  margin: 0 0 6px;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: rgba(234, 243, 255, 0.95);
+}
+
+.trust-text {
   margin: 0;
-  font-size: 16px;
-}
-
-.trust-card p {
-  margin: 8px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
   color: rgba(234, 243, 255, 0.75);
 }
-
-/* ====== BURBUJAS: CAPA DE FONDO (SECCIONES) ====== */
-.section-water {
-  position: relative;
-}
-
-.section-water .bubble-field {
-  position: absolute;
-  inset: 0;
-  z-index: 0; /* debajo de .water-content (z-index:1) */
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/* Burbuja individual */
-.section-water .bg-bubble {
-  position: absolute;
-  left: var(--x);
-  bottom: -12vh;
-
-  width: var(--size);
-  height: var(--size);
-  border-radius: 999px;
-
-  background:
-    radial-gradient(
-      circle at 30% 28%,
-      rgba(255, 255, 255, 0.35),
-      transparent 38%
-    ),
-    radial-gradient(
-      circle at 55% 60%,
-      rgba(159, 227, 255, 0.14),
-      transparent 55%
-    ),
-    rgba(255, 255, 255, 0.03);
-
-  border: 1px solid rgba(255, 255, 255, 0.12);
-
-  box-shadow:
-    0 0 18px rgba(234, 243, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-
-  opacity: var(--alpha);
-  transform: translate3d(0, 0, 0);
-
-  animation:
-    bubbleRise var(--dur) linear infinite,
-    bubbleDrift var(--driftDur) ease-in-out infinite;
-}
-
-.section-water .bg-bubble.is-small {
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 0 12px rgba(234, 243, 255, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.section-water .bg-bubble::after {
-  content: "";
-  position: absolute;
-  inset: 10%;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at 30% 25%,
-    rgba(255, 255, 255, 0.25),
-    transparent 45%
-  );
-  opacity: 0.6;
-}
-
-@keyframes bubbleRise {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(0, -125vh, 0) scale(1.08);
-  }
-}
-
-@keyframes bubbleDrift {
-  0% {
-    margin-left: 0px;
-  }
-  50% {
-    margin-left: var(--drift);
-  }
-  100% {
-    margin-left: 0px;
-  }
-}
-
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE FIX — Shop (categorías + productos)
    ========================================================= */
-@media (max-width: 1000px) {
-  .grid-products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+/* 1) Asegura que el grid nunca cause overflow por contenido interno */
+.shop-layout,
+.shop-main,
+.shop-sidebar {
+  min-width: 0;
+}
+
+/* 2) En desktop el sidebar fijo es correcto, pero evita overflow por textos largos */
+.shop-sidebar .cat-title,
+.product-name,
+.offer-name {
+  overflow-wrap: anywhere;
+}
+
+/* 3) Tablet/Móvil: sidebar arriba y categorías tipo “chips” reales */
+@media (max-width: 991px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
   }
-  .grid-trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  /* sidebar deja de ser sticky en mobile */
+  .shop-sidebar {
+    position: relative;
+    top: auto;
+  }
+
+  /* chips horizontales con control de tamaño */
+  .shop-sidebar .grid-cats {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+
+    gap: 10px;
+    padding: 6px 4px 10px;
+
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  /* cada chip: tamaño mínimo + no se aplasta */
+  .shop-sidebar .cat-card {
+    flex: 0 0 auto;
+    min-width: 160px; /* 👈 clave */
+    white-space: nowrap; /* 👈 clave */
+    display: inline-flex; /* para que justify-content funcione */
+    align-items: center;
+    gap: 10px;
+
+    scroll-snap-align: start;
+  }
+
+  /* icono + texto no se deforman */
+  .shop-sidebar .cat-icon {
+    flex: 0 0 auto;
+  }
+  .shop-sidebar .cat-title {
+    flex: 0 0 auto;
   }
 }
 
-@media (max-width: 760px) {
-  .grid-cats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-offers {
-    grid-template-columns: 1fr;
-  }
-  .grid-trust {
-    grid-template-columns: 1fr;
-  }
-  .product-image {
-    max-width: 170px;
-  }
-
-  /* en móvil, menos alto mínimo para que no se sienta enorme */
-  .section-water {
-    min-height: 420px;
-  }
-}
-
-@media (max-width: 420px) {
-  .container {
-    width: min(var(--container), 100% - 28px);
-  }
-  .grid-products {
-    grid-template-columns: 1fr;
+/* 4) Mobile pequeño: productos y ofertas se adaptan mejor */
+@media (max-width: 520px) {
+  .products-grid,
+  .grid-products,
+  .offers-grid,
+  .trust-grid {
+    grid-template-columns: 1fr; /* una columna */
   }
 
   .section-water {
-    min-height: 380px;
+    padding: 56px 14px;
   }
 }

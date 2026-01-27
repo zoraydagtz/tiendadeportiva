@@ -1,79 +1,101 @@
-# 🏆 Oceanify🐠🤿 - Landing Page
+# 🌊 Oceanify
 
-> Landing page interactiva para tienda deportiva desarrollada durante el Hackathon de Generation México.
-
-## 📋 Descripción
-
-[Nombre de la Tienda] es una landing page moderna e interactiva que muestra los principales productos y servicios de una tienda deportiva. El proyecto destaca por su diseño atractivo, interfaz intuitiva y experiencia de usuario optimizada para cualquier dispositivo.
-
-### ✨ Características principales
-
-- 🎨 Diseño atractivo y moderno
-- 📱 Totalmente responsive (móvil, tablet y desktop)
-- 🛒 Carrito de compras interactivo
-- ⚡ Animaciones fluidas y transiciones de página
-- 🔍 Catálogo de productos con filtros
+Oceanify es una **tienda web de equipo de buceo** desarrollada como un proyecto frontend, enfocada en ofrecer una experiencia visual moderna, animada e intuitiva para el usuario.  
+El sitio presenta productos, categorías, animaciones suaves y un carrito de compras funcional, todo construido con tecnologías web estándar.
 
 ---
 
-##  Tecnologías utilizadas
+## 🚀 Descripción del proyecto
 
-| Tecnología | Uso |
-|------------|-----|
-| HTML5 | Estructura semántica |
-| CSS3 | Estilos y animaciones |
-| Bootstrap 5 | Framework responsive |
-| JavaScript ES6 | Interactividad y lógica |
-| Git & GitHub | Control de versiones |
+El objetivo de Oceanify fue crear una **plataforma web estática** que simulara una tienda de comercio electrónico especializada en buceo, cuidando especialmente:
+
+- La experiencia de usuario (UX)
+- El diseño visual moderno
+- Animaciones fluidas
+- Navegación clara y accesible
+
+El proyecto incluye:
+
+- Página principal con secciones animadas
+- Listado de productos y categorías
+- Carrito de compras
+- Secciones informativas y de contacto
+- Animaciones y transiciones para mejorar la interacción
 
 ---
 
-##  Estructura del proyecto
+## 🛠️ Tecnologías utilizadas
 
+El proyecto fue desarrollado utilizando las siguientes tecnologías y librerías:
+
+### 🌐 Frontend
+
+- **HTML5** – Estructura semántica del sitio
+- **CSS3** – Estilos, layout responsive y animaciones
+- **JavaScript (ES6)** – Lógica del sitio y manipulación del DOM
+
+### 🎨 Animaciones y efectos
+
+- **anime.js** – Animaciones avanzadas y transiciones suaves
+- **Slider / Slide JS** – Carruseles y secciones deslizables de productos
+
+### 🧰 Otros recursos
+
+- **Google Fonts**
+- **Iconografía personalizada**
+- **Diseño responsive (mobile first)**
+
+---
+
+## 📂 Estructura del proyecto
+
+```bash
+├── index.html
+├── carrito.html
+├── css/
+│   └── styles.css
+├── js/
+│   ├── main.js
+│   └── carrito.js
+├── assets/
+│   ├── images/
+│   └── icons/
+├── footer.html
+└── README.md
 ```
-📦 tienda-deportiva
- ┣ 📂 css
- ┃ ┗ 📜 styles.css
- ┣ 📂 js
- ┃ ┣ 📜 carrito.js
- ┃ ┗ 📜 animaciones.js
- ┣ 📂 img
- ┃ ┗ 📜 (imágenes del proyecto)
- ┣ 📜 index.html
- ┗ 📜 README.md
-```
 
-##  Equipo de desarrollo
+## 👨‍💻 Equipo de desarrollo
 
-| Nombre | Rol | GitHub |
-|--------|-----|--------|
-| [Nombre 1] | Líder / Integrador | [@usuario](#) |
-| [Nombre 2] | Arquitecto HTML | [@usuario](#) |
-| [Nombre 3] | Diseñador CSS | [@usuario](#) |
-| [Nombre 4] | Especialista Responsive | [@usuario](#) |
-| [Nombre 5] | Desarrollador JS - Carrito | [@usuario](#) |
-| [Nombre 6] | Desarrollador JS - Animaciones | [@usuario](#) |
-| [Nombre 7] | QA & Presentación | [@usuario](#) |
+Proyecto desarrollado en equipo por:
 
----
+- 👩‍💻 **Andrea Martínez**  
+  https://github.com/andreamaruz
 
-##  Funcionalidades
+- 👨‍💻 **Axel Olvera**  
+  https://github.com/usuario2
 
-- [x] Hero section con llamado a la acción
-- [x] Catálogo de productos
-- [x] Carrito de compras funcional
-- [x] Animaciones al hacer scroll
-- [x] Diseño responsive
-- [x] Transiciones suaves entre secciones
+- 👨‍💻 **Isaac López**  
+  https://github.com/IsaacLC1104
+
+- 👨‍💻 **Felipe Yañez**  
+  https://github.com/yanezfelipeernesto-droid
+
+- 👨‍💻 **Emmanuel Pérez**  
+  https://github.com/EmmanuelPerezDEV
+
+- 👨‍💻 **Jorge Osuna**  
+  https://github.com/JorgeOsuna360
+
+- 👩‍💻 **Zorayda Gutiérrez**  
+  https://github.com/zoraydagtz
+
+- 👨‍💻 **Oscar Monroy**  
+  https://github.com/omonroyt
 
 ---
 
-## Capturas de pantalla
-  Versión Desktop
-  
-  
-  Versión Móvil
+## 📌 Notas finales
 
+Oceanify fue creado con fines educativos y de práctica, aplicando buenas prácticas de desarrollo frontend, trabajo colaborativo y control de versiones con GitHub.
 
-
-
+© 2026 **Oceanify** – Todos los derechos reservados.

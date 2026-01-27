@@ -1,352 +1,92 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DiveZone - Carrito de Compras</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome para iconos -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- CSS personalizado -->
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <!-- Header con navegación -->
-    <header class="bg-white shadow-sm sticky-top">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg navbar-light py-3">
-                <!-- Logo -->
-                <a class="navbar-brand fw-bold text-primary" href="#">
-                    <i class="fas fa-water me-2"></i>DiveZone
-                </a>
-                
-                <!-- Botón para móviles -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                
-                <!-- Menú de navegación -->
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="index.html">Inicio</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="productos.html">Productos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="nosotros.html">Nosotros</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="contacto.html">Contacto</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="carrito.html">
-                                <i class="fas fa-shopping-cart"></i>
-                                <span class="badge bg-coral">4</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </div>
-    </header>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-    <!-- Hero Section -->
-    <section class="hero-section py-5 mb-4">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-8">
-                    <h1 class="display-5 fw-bold text-white mb-3">Carrito de Compras</h1>
-                    <p class="lead text-white mb-4">Revisa y gestiona los productos que has seleccionado para tu próxima aventura submarina.</p>
-                    <a href="productos.html" class="btn btn-light btn-lg">
-                        <i class="fas fa-arrow-left me-2"></i>Seguir Comprando
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<div id="nav-placeholder"></div>
 
-    <!-- Contenido Principal - Carrito -->
-    <main class="container mb-5">
-        <!-- Título de la página -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <h2 class="fw-bold text-dark-blue">Tu Carrito de Compras</h2>
-                <p class="text-muted">Tienes <span class="fw-bold text-primary">4 productos</span> en tu carrito</p>
-            </div>
-        </div>
-
-        <div class="row">
-            <!-- Lista de productos en el carrito -->
+<section class="hero-section py-5 mb-4">
+    <div class="container">
+        <div class="row align-items-center">
             <div class="col-lg-8">
-                <!-- Mensaje cuando el carrito está vacío (oculto por defecto) -->
-                <div class="card mb-4 d-none" id="empty-cart">
-                    <div class="card-body text-center py-5">
-                        <i class="fas fa-shopping-cart fa-4x text-light-gray mb-4"></i>
-                        <h3 class="text-dark-blue mb-3">Tu carrito está vacío</h3>
-                        <p class="text-muted mb-4">No has agregado ningún producto a tu carrito todavía.</p>
-                        <a href="productos.html" class="btn btn-primary btn-lg">Explorar Productos</a>
-                    </div>
+                <h1 class="display-5 fw-bold mb-3">Carrito de Compras</h1>
+                <p class="lead mb-4">Revisa y gestiona los productos para tu próxima aventura submarina.</p>
+                <a href="productos.html" class="btn btn-light btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Seguir Comprando
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container mb-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark-blue">Tu Carrito de Compras</h2>
+            <p class="text-muted">Tienes <span id="cart-count-text" class="fw-bold text-primary">0 productos</span> en
+                tu carrito</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4 d-none" id="empty-cart">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-shopping-cart fa-4x text-light-gray mb-4"></i>
+                    <h3 class="text-dark-blue mb-3">Tu carrito está vacío</h3>
+                    <a href="productos.html" class="btn btn-primary btn-lg">Explorar Productos</a>
                 </div>
+            </div>
 
-                <!-- Productos del carrito -->
-                <div class="card mb-4" id="cart-items">
-                    <div class="card-body p-0">
-                        <!-- Producto 1: Aleta Pro -->
-                        <div class="cart-item p-3 border-bottom">
-                            <div class="row align-items-center">
-                                <div class="col-md-2 col-3">
-                                    <div class="product-image bg-light-blue text-primary rounded d-flex align-items-center justify-content-center">
-                                        <i class="fas fa-fish fa-2x"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 col-9">
-                                    <h5 class="fw-bold mb-1">Aleta Pro</h5>
-                                    <p class="text-muted small mb-2">Alta velocidad y comodidad para buceo profesional</p>
-                                    <p class="text-primary fw-bold mb-0">$75.00</p>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, -1)">-</button>
-                                        <input type="text" class="form-control text-center" value="1" readonly>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, 1)">+</button>
-                                    </div>
-                                </div>
-                                <div class="col-md-2 col-6 text-end">
-                                    <h5 class="fw-bold text-dark-blue">$75.00</h5>
-                                    <button class="btn btn-link text-danger p-0" onclick="removeItem(this)">
-                                        <i class="fas fa-trash"></i> Eliminar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Producto 2: Máscara X Dive -->
-                        <div class="cart-item p-3 border-bottom">
-                            <div class="row align-items-center">
-                                <div class="col-md-2 col-3">
-                                    <div class="product-image bg-light-blue text-primary rounded d-flex align-items-center justify-content-center">
-                                        <i class="fas fa-swimmer fa-2x"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 col-9">
-                                    <h5 class="fw-bold mb-1">Máscara X Dive</h5>
-                                    <p class="text-muted small mb-2">Visión panorámica y ajuste hermético</p>
-                                    <p class="text-primary fw-bold mb-0">$45.00</p>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, -1)">-</button>
-                                        <input type="text" class="form-control text-center" value="2" readonly>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, 1)">+</button>
-                                    </div>
-                                </div>
-                                <div class="col-md-2 col-6 text-end">
-                                    <h5 class="fw-bold text-dark-blue">$90.00</h5>
-                                    <button class="btn btn-link text-danger p-0" onclick="removeItem(this)">
-                                        <i class="fas fa-trash"></i> Eliminar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Producto 3: Tanque de Buceo -->
-                        <div class="cart-item p-3 border-bottom">
-                            <div class="row align-items-center">
-                                <div class="col-md-2 col-3">
-                                    <div class="product-image bg-light-blue text-primary rounded d-flex align-items-center justify-content-center">
-                                        <i class="fas fa-tint fa-2x"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 col-9">
-                                    <h5 class="fw-bold mb-1">Tanque de Buceo</h5>
-                                    <p class="text-muted small mb-2">Alta capacidad, ligero y duradero</p>
-                                    <p class="text-primary fw-bold mb-0">$199.00</p>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, -1)">-</button>
-                                        <input type="text" class="form-control text-center" value="1" readonly>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, 1)">+</button>
-                                    </div>
-                                </div>
-                                <div class="col-md-2 col-6 text-end">
-                                    <h5 class="fw-bold text-dark-blue">$199.00</h5>
-                                    <button class="btn btn-link text-danger p-0" onclick="removeItem(this)">
-                                        <i class="fas fa-trash"></i> Eliminar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Producto 4: Traje Neopreno -->
-                        <div class="cart-item p-3">
-                            <div class="row align-items-center">
-                                <div class="col-md-2 col-3">
-                                    <div class="product-image bg-light-blue text-primary rounded d-flex align-items-center justify-content-center">
-                                        <i class="fas fa-tshirt fa-2x"></i>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 col-9">
-                                    <h5 class="fw-bold mb-1">Traje Neopreno</h5>
-                                    <p class="text-muted small mb-2">Aislamiento térmico y máxima flexibilidad</p>
-                                    <p class="text-primary fw-bold mb-0">$150.00</p>
-                                </div>
-                                <div class="col-md-3 col-6">
-                                    <div class="input-group input-group-sm">
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, -1)">-</button>
-                                        <input type="text" class="form-control text-center" value="1" readonly>
-                                        <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(this, 1)">+</button>
-                                    </div>
-                                </div>
-                                <div class="col-md-2 col-6 text-end">
-                                    <h5 class="fw-bold text-dark-blue">$150.00</h5>
-                                    <button class="btn btn-link text-danger p-0" onclick="removeItem(this)">
-                                        <i class="fas fa-trash"></i> Eliminar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <div class="card mb-4" id="cart-items-container">
+                <div class="card-body p-0" id="products-placeholder">
                 </div>
+            </div>
 
-                <!-- Botones de acción -->
-                <div class="d-flex justify-content-between mb-5">
-                    <a href="productos.html" class="btn btn-outline-primary">
-                        <i class="fas fa-arrow-left me-2"></i>Continuar Comprando
-                    </a>
-                    <button class="btn btn-primary" onclick="updateCart()">
-                        <i class="fas fa-sync-alt me-2"></i>Actualizar Carrito
+            <div class="d-flex justify-content-between mb-5">
+                <a href="productos.html" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Continuar Comprando
+                </a>
+                <button class="btn btn-primary" onclick="renderizarCarrito()">
+                    <i class="fas fa-sync-alt me-2"></i>Actualizar Carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light py-3">
+                    <h5 class="fw-bold mb-0">Resumen del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-bold" id="subtotal">$0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Envío</span>
+                        <span class="fw-bold" id="shipping">$15.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Impuestos (8%)</span>
+                        <span class="fw-bold" id="tax">$0.00</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">Total</span>
+                        <span class="fw-bold fs-5 text-primary" id="total-compra">$0.00</span>
+                    </div>
+                    <button class="btn btn-success w-100 py-3 fw-bold" onclick="checkout()">
+                        <i class="fas fa-lock me-2"></i>Proceder al Pago
                     </button>
                 </div>
             </div>
-
-            <!-- Resumen del pedido -->
-            <div class="col-lg-4">
-                <div class="card shadow-sm mb-4">
-                    <div class="card-header bg-light py-3">
-                        <h5 class="fw-bold mb-0">Resumen del Pedido</h5>
-                    </div>
-                    <div class="card-body">
-                        <!-- Detalles del resumen -->
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Subtotal</span>
-                            <span class="fw-bold" id="subtotal">$514.00</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="text-muted">Envío</span>
-                            <span class="fw-bold" id="shipping">$15.00</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-3">
-                            <span class="text-muted">Impuestos (8%)</span>
-                            <span class="fw-bold" id="tax">$41.12</span>
-                        </div>
-                        
-                        <hr>
-                        
-                        <!-- Total -->
-                        <div class="d-flex justify-content-between mb-4">
-                            <span class="fw-bold fs-5">Total</span>
-                            <span class="fw-bold fs-5 text-primary" id="total">$570.12</span>
-                        </div>
-                        
-                        <!-- Código de descuento -->
-                        <div class="mb-4">
-                            <label for="discount-code" class="form-label fw-bold">Código de descuento</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" id="discount-code" placeholder="Ingresa tu código">
-                                <button class="btn btn-outline-primary" type="button" onclick="applyDiscount()">Aplicar</button>
-                            </div>
-                        </div>
-                        
-                        <!-- Botón de pago -->
-                        <button class="btn btn-success w-100 py-3 fw-bold" onclick="checkout()">
-                            <i class="fas fa-lock me-2"></i>Proceder al Pago
-                        </button>
-                        
-                        <!-- Métodos de pago -->
-                        <div class="text-center mt-4">
-                            <p class="text-muted small mb-2">Métodos de pago aceptados</p>
-                            <div>
-                                <i class="fab fa-cc-visa fa-2x me-2 text-dark"></i>
-                                <i class="fab fa-cc-mastercard fa-2x me-2 text-dark"></i>
-                                <i class="fab fa-cc-amex fa-2x me-2 text-dark"></i>
-                                <i class="fab fa-cc-paypal fa-2x text-dark"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Información de seguridad -->
-                <div class="card border-0 bg-light">
-                    <div class="card-body text-center">
-                        <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
-                        <h6 class="fw-bold">Compra Segura</h6>
-                        <p class="small text-muted mb-0">Tu información está protegida con encriptación SSL de 256-bit.</p>
-                    </div>
-                </div>
-            </div>
         </div>
-    </main>
+    </div>
+</main>
 
-    <!-- Footer -->
-    <footer class="bg-dark-blue text-white py-5">
-        <div class="container">
-            <div class="row">
-                <!-- Información de la empresa -->
-                <div class="col-lg-4 mb-4">
-                    <h4 class="fw-bold mb-3">
-                        <i class="fas fa-water me-2"></i>DiveZone
-                    </h4>
-                    <p>Somos una tienda especializada en equipos de buceo, ofreciendo todo lo que necesitas para tus aventuras submarinas.</p>
-                </div>
-                
-                <!-- Enlaces rápidos -->
-                <div class="col-lg-4 mb-4">
-                    <h5 class="fw-bold mb-3">Enlaces Rápidos</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Inicio</a></li>
-                        <li class="mb-2"><a href="productos.html" class="text-white text-decoration-none">Productos</a></li>
-                        <li class="mb-2"><a href="nosotros.html" class="text-white text-decoration-none">Sobre Nosotros</a></li>
-                        <li class="mb-2"><a href="contacto.html" class="text-white text-decoration-none">Contacto</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Información de contacto -->
-                <div class="col-lg-4 mb-4">
-                    <h5 class="fw-bold mb-3">Contacto</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <i class="fas fa-envelope me-2"></i>info@divezone.com
-                        </li>
-                        <li class="mb-2">
-                            <i class="fas fa-phone me-2"></i>+124 456 7890
-                        </li>
-                        <li>
-                            <i class="fas fa-map-marker-alt me-2"></i>Plaza Marino, Ciudad
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <hr class="bg-white">
-            
-            <!-- Copyright -->
-            <div class="text-center pt-3">
-                <p class="mb-0">&copy; 2024 DiveZone. Todos los derechos reservados.</p>
-            </div>
-        </div>
-    </footer>
+<div id="footer-placeholder"></div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- JavaScript personalizado -->
-    <script src="script.js"></script>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="scripts/main.js"></script>

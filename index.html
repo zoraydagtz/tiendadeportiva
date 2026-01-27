@@ -1,26 +1,51 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oceanify</title>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oceanify</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css " />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="./scripts/main.js"></script>
-  <!-- SCRIPT PARA ANIMACIÓN EN HERO  -->
-  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.39/build/spline-viewer.js"></script>
-</head>
-<body>
-  <div id="nav-placeholder"></div>
-  <!-- AQUÍ INICIA LA SECCIÓN DEL HERO  -->
-  <div id="product-placeholder">
+    <!-- Bootstrap CSS (una sola versión) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Spline (HERO) -->
+    <script
+      type="module"
+      src="https://unpkg.com/@splinetool/viewer@1.12.39/build/spline-viewer.js"
+    ></script>
+
+    <!-- Tu JS (inyecta nav/productos/contact/footer) -->
+    <script defer src="./scripts/main.js"></script>
+  </head>
+
+  <body>
+    <!-- NAV (inyectado) -->
+    <div id="nav-placeholder"></div>
+
+    <!-- HERO (NO debe ir dentro del placeholder de productos) -->
     <section class="hero" id="top">
       <div class="hero-3d" aria-hidden="true">
-        <spline-viewer url="https://prod.spline.design/mgz86X6sLMZ8kDuQ/scene.splinecode"></spline-viewer>
+        <spline-viewer
+          url="https://prod.spline.design/mgz86X6sLMZ8kDuQ/scene.splinecode"
+        ></spline-viewer>
       </div>
 
       <div class="hero-overlay">
@@ -35,24 +60,35 @@
           </div>
 
           <div class="right">
-            <div class="spline-cover" id="scrollHint" aria-label="Scroll hacia abajo">
+            <div
+              class="spline-cover"
+              id="scrollHint"
+              aria-label="Scroll hacia abajo"
+            >
               SCROLL <span class="arrow">↓</span>
             </div>
           </div>
         </div>
       </div>
     </section>
-  </div>
-  <!-- AQUÍ TERMINA LA SECCIÓN DEL HERO  -->
-  <div id="footer-placeholder"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-    crossorigin="anonymous"></script>
-  <!-- SCRIPTS PARA ANIMAR BOTONES  -->
-  <script src="https://unpkg.com/animejs@3.2.2/lib/anime.min.js"></script>
-  <script src="./scripts/animarbotones.js"></script>
-  <!-- FIN DE SCRIPTS PARA ANIMAR BOTONES  -->
-</body>
+    <!-- PRODUCTOS (inyectado desde productos.html por main.js) -->
+    <main id="product-placeholder"></main>
 
+    <!-- CONTACTO (inyectado desde contact.html por main.js) -->
+    <div id="contact-placeholder"></div>
+
+    <!-- FOOTER (inyectado desde footer.html por main.js) -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS (misma versión que el CSS) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Animaciones -->
+    <script src="https://unpkg.com/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="./scripts/animarbotones.js"></script>
+  </body>
 </html>
